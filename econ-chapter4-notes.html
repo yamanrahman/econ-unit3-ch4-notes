@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IAL A2 Economics | Chapter 4 — Labour Markets</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#0a0a0f; --surface:#111118; --surface2:#18181f;
+    --accent:#e8b86d; --accent2:#6db8e8; --accent3:#b86de8;
+    --green:#6de8a0; --red:#e86d6d; --text:#e8e8f0;
+    --muted:#7878a0; --border:#2a2a3a;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);color:var(--text);font-family:'IBM Plex Sans',sans-serif;line-height:1.7;}
+
+  /* GATE */
+  #gate{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;}
+  .gate-logo{font-family:'IBM Plex Mono',monospace;font-size:0.7rem;color:var(--accent);letter-spacing:0.2em;text-transform:uppercase;}
+  .gate-title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,5vw,3rem);font-weight:900;text-align:center;}
+  .gate-title span{color:var(--accent);}
+  .gate-sub{color:var(--muted);font-size:0.9rem;text-align:center;}
+  .gate-input-wrap{display:flex;gap:0.75rem;align-items:center;background:var(--surface);border:1px solid var(--border);padding:0.75rem 1.25rem;border-radius:2px;width:320px;}
+  .gate-input-wrap:focus-within{border-color:var(--accent);}
+  #pwInput{background:none;border:none;outline:none;color:var(--text);font-family:'IBM Plex Mono',monospace;font-size:1rem;flex:1;letter-spacing:0.15em;}
+  #pwInput::placeholder{color:var(--muted);letter-spacing:0.05em;font-size:0.85rem;}
+  #pwBtn{background:var(--accent);color:var(--bg);border:none;cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:0.75rem;font-weight:600;padding:0.4rem 0.9rem;border-radius:2px;letter-spacing:0.08em;text-transform:uppercase;}
+  #pwBtn:hover{opacity:0.85;}
+  #pwError{color:var(--red);font-size:0.8rem;font-family:'IBM Plex Mono',monospace;letter-spacing:0.05em;display:none;}
+
+  #content{display:none;}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:100;background:rgba(10,10,15,0.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 2rem;display:flex;align-items:center;gap:1.25rem;height:56px;overflow-x:auto;}
+  nav .logo{font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:var(--accent);letter-spacing:0.1em;white-space:nowrap;}
+  nav a{font-size:0.7rem;color:var(--muted);text-decoration:none;letter-spacing:0.04em;transition:color 0.2s;white-space:nowrap;}
+  nav a:hover{color:var(--accent);}
+
+  /* HERO */
+  .hero{padding:5rem 2rem 4rem;max-width:960px;margin:0 auto;}
+  .hero-tag{font-family:'IBM Plex Mono',monospace;font-size:0.7rem;color:var(--accent);letter-spacing:0.2em;text-transform:uppercase;margin-bottom:1.5rem;display:flex;align-items:center;gap:0.75rem;}
+  .hero-tag::before{content:'';display:block;width:2rem;height:1px;background:var(--accent);}
+  h1{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,5vw,4rem);font-weight:900;line-height:1.05;margin-bottom:1.5rem;}
+  h1 span{color:var(--accent);}
+  .hero-sub{color:var(--muted);font-size:1rem;max-width:560px;}
+
+  main{max-width:960px;margin:0 auto;padding:0 2rem 6rem;}
+
+  .section-block{margin-bottom:3.5rem;border:1px solid var(--border);border-radius:2px;overflow:hidden;}
+  .section-header{background:var(--surface);padding:1.25rem 2rem;display:flex;align-items:center;gap:1rem;border-bottom:1px solid var(--border);cursor:pointer;user-select:none;}
+  .section-header:hover{background:var(--surface2);}
+  .section-num{font-family:'IBM Plex Mono',monospace;font-size:0.7rem;color:var(--accent);background:rgba(232,184,109,0.1);padding:0.25rem 0.6rem;border-radius:2px;white-space:nowrap;}
+  .section-title{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:700;flex:1;}
+  .toggle-icon{font-size:1.1rem;color:var(--muted);transition:transform 0.3s;}
+  .section-body{padding:2rem;}
+
+  h2{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--accent2);margin:2rem 0 0.9rem;padding-bottom:0.4rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:0.75rem;}
+  h2:first-child{margin-top:0;}
+  h2::before{content:'';display:block;width:3px;height:1rem;background:var(--accent2);flex-shrink:0;}
+  h3{font-size:0.88rem;color:var(--accent);font-weight:600;margin:1.2rem 0 0.5rem;text-transform:uppercase;letter-spacing:0.08em;}
+  p{color:#c8c8d8;font-size:0.91rem;margin-bottom:0.7rem;}
+
+  .def-box{background:rgba(109,184,232,0.06);border-left:3px solid var(--accent2);padding:0.8rem 1.2rem;margin:0.7rem 0;border-radius:0 2px 2px 0;font-size:0.87rem;}
+  .def-box strong{color:var(--accent2);}
+  .exam-tip{background:rgba(232,184,109,0.06);border-left:3px solid var(--accent);padding:0.8rem 1.2rem;margin:0.7rem 0;border-radius:0 2px 2px 0;font-size:0.87rem;}
+  .exam-tip::before{content:'★ EXAM TIP — ';font-weight:700;color:var(--accent);font-family:'IBM Plex Mono',monospace;font-size:0.73rem;letter-spacing:0.05em;}
+
+  .table-wrap{overflow-x:auto;margin:1rem 0;}
+  table{width:100%;border-collapse:collapse;font-size:0.83rem;}
+  th{background:var(--surface);color:var(--accent);font-family:'IBM Plex Mono',monospace;font-size:0.7rem;letter-spacing:0.08em;text-transform:uppercase;padding:0.7rem 1rem;text-align:left;border-bottom:2px solid var(--border);}
+  td{padding:0.65rem 1rem;border-bottom:1px solid var(--border);color:#c8c8d8;vertical-align:top;}
+  tr:hover td{background:var(--surface2);}
+  td:first-child{color:var(--text);font-weight:500;}
+
+  .formula{font-family:'IBM Plex Mono',monospace;background:var(--surface);border:1px solid var(--border);padding:0.9rem 1.4rem;margin:0.7rem 0;font-size:0.88rem;border-radius:2px;color:var(--accent3);}
+  .formula span{color:var(--muted);font-size:0.73rem;}
+
+  .pro-con{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0;}
+  .pro{background:rgba(109,232,160,0.06);border:1px solid rgba(109,232,160,0.2);padding:1rem;border-radius:2px;font-size:0.84rem;}
+  .pro strong{color:var(--green);display:block;margin-bottom:0.5rem;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;font-family:'IBM Plex Mono',monospace;}
+  .con{background:rgba(232,109,109,0.06);border:1px solid rgba(232,109,109,0.2);padding:1rem;border-radius:2px;font-size:0.84rem;}
+  .con strong{color:var(--red);display:block;margin-bottom:0.5rem;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;font-family:'IBM Plex Mono',monospace;}
+  .pro li,.con li{margin-left:1.2rem;margin-bottom:0.3rem;color:#c8c8d8;}
+
+  .question-card{background:var(--surface);border:1px solid var(--border);border-radius:2px;margin-bottom:1.4rem;overflow:hidden;}
+  .q-header{padding:1rem 1.5rem;background:var(--surface2);display:flex;align-items:center;gap:1rem;border-bottom:1px solid var(--border);cursor:pointer;flex-wrap:wrap;}
+  .q-header:hover{background:rgba(232,184,109,0.05);}
+  .q-marks{font-family:'IBM Plex Mono',monospace;font-size:0.68rem;background:rgba(232,184,109,0.15);color:var(--accent);padding:0.2rem 0.55rem;border-radius:2px;white-space:nowrap;}
+  .q-text{font-size:0.89rem;color:var(--text);flex:1;font-weight:500;}
+  .q-body{padding:1.5rem;display:none;border-top:1px solid var(--border);}
+  .q-body.open{display:block;}
+  .answer-section h4{font-size:0.73rem;color:var(--accent3);font-family:'IBM Plex Mono',monospace;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.7rem;}
+  .mark-scheme{background:rgba(184,109,232,0.06);border-left:3px solid var(--accent3);padding:0.8rem 1.2rem;margin-top:1rem;border-radius:0 2px 2px 0;font-size:0.84rem;}
+  .mark-scheme strong{color:var(--accent3);font-family:'IBM Plex Mono',monospace;font-size:0.73rem;}
+
+  .tag{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:0.63rem;padding:0.15rem 0.5rem;border-radius:2px;margin-right:0.3rem;letter-spacing:0.05em;}
+  .tag-yr{background:rgba(109,232,160,0.15);color:var(--green);}
+
+  .div{height:1px;background:var(--border);margin:1.75rem 0;}
+  .obj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1rem;margin:1rem 0;}
+  .obj-card{background:var(--surface);border:1px solid var(--border);padding:1.1rem;border-radius:2px;}
+  .obj-card h4{font-size:0.78rem;color:var(--accent);font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.6rem;}
+  .obj-card p{font-size:0.81rem;color:#b0b0c8;}
+
+  .back-top{position:fixed;bottom:2rem;right:2rem;background:var(--accent);color:var(--bg);width:40px;height:40px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;cursor:pointer;border-radius:2px;text-decoration:none;font-weight:700;}
+
+  @media(max-width:600px){.pro-con{grid-template-columns:1fr;}nav{gap:0.75rem;}}
+</style>
+</head>
+<body>
+
+<!-- GATE -->
+<div id="gate">
+  <div style="font-size:2.5rem">🔒</div>
+  <div class="gate-logo">IAL A2 Economics · Chapter 4</div>
+  <h2 class="gate-title">Labour<br><span>Markets</span></h2>
+  <p class="gate-sub">Enter your access password to unlock the full notes.</p>
+  <div class="gate-input-wrap">
+    <input id="pwInput" type="password" placeholder="Enter password..." autocomplete="off"/>
+    <button id="pwBtn" onclick="checkPw()">UNLOCK</button>
+  </div>
+  <span id="pwError">✕ Incorrect password. Try again.</span>
+</div>
+
+<!-- CONTENT -->
+<div id="content">
+<nav>
+  <span class="logo">IAL A2 — CH.4</span>
+  <a href="#s1">Demand for Labour</a>
+  <a href="#s2">Supply of Labour</a>
+  <a href="#s3">Wage Determination</a>
+  <a href="#s4">Market Failure</a>
+  <a href="#pp">Past Papers</a>
+  <a href="#twenty">20-Mark Qs</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-tag">Edexcel IAL A2 Economics · Unit 3 · Chapter 4</div>
+  <h1>Labour<br><span>Markets</span></h1>
+  <p class="hero-sub">Complete exam notes covering the demand and supply of labour, wage determination in competitive and non-competitive markets, and labour market failure — plus past paper answers and the 10 most tested 20-mark questions.</p>
+</div>
+
+<main>
+
+<!-- ================================ -->
+<!-- S1: DEMAND FOR LABOUR -->
+<!-- ================================ -->
+<div class="section-block" id="s1">
+  <div class="section-header" onclick="toggleSection(this)">
+    <span class="section-num">01</span>
+    <span class="section-title">The Demand for Labour</span>
+    <span class="toggle-icon">▼</span>
+  </div>
+  <div class="section-body">
+
+    <h2>Labour as a Derived Demand</h2>
+    <div class="def-box"><strong>Derived Demand:</strong> The demand for labour is not valued for its own sake — it is derived from the demand for the final good or service that labour helps to produce. If demand for the final product rises, firms need more workers to meet that demand → demand for labour increases. If demand for the product falls, labour demand falls.</div>
+    <p>This is the fundamental reason why labour markets are linked to product markets. A booming construction sector → higher demand for bricklayers. A declining print media sector → falling demand for journalists. Policy implication: boosting demand for labour requires either stimulating demand for the final product or raising labour productivity.</p>
+
+    <h2>The Marginal Revenue Product (MRP) Theory</h2>
+    <div class="def-box"><strong>Marginal Revenue Product of Labour (MRP<sub>L</sub>):</strong> The additional revenue a firm earns by employing one more unit of labour. MRP<sub>L</sub> = Marginal Physical Product (MPP) × Marginal Revenue (MR). The MRP curve IS the firm's demand curve for labour — the firm will hire labour up to the point where MRP = Wage (W).</div>
+    <div class="formula">MRP<sub>L</sub> = MPP<sub>L</sub> × MR
+<span>// MPP = extra output from one more worker</span>
+<span>// MR = extra revenue from selling one more unit of output</span>
+Profit-maximising hiring rule: hire labour until MRP<sub>L</sub> = W (wage rate)
+<span>// If MRP > W: hire more (each worker adds more revenue than they cost)</span>
+<span>// If MRP &lt; W: reduce employment (each worker costs more than they add)</span></div>
+
+    <p>The MRP curve slopes downward because of diminishing marginal returns — as more labour is added (with capital fixed in SR), MPP eventually falls → MRP falls → the firm is only willing to pay a lower wage for additional workers.</p>
+
+    <h2>Factors that Influence the Demand for Labour</h2>
+    <div class="table-wrap">
+    <table>
+      <tr><th>Factor</th><th>Effect on Labour Demand</th><th>Explanation</th></tr>
+      <tr>
+        <td>Demand for the final product</td>
+        <td>↑ product demand → ↑ labour demand (DL shifts right)<br>↓ product demand → ↓ labour demand (DL shifts left)</td>
+        <td>Labour is a derived demand. Higher product demand → firm needs more output → hires more workers. e.g. Rising online shopping → more warehouse and delivery workers demanded.</td>
+      </tr>
+      <tr>
+        <td>Productivity of labour</td>
+        <td>↑ productivity → ↑ MRP → ↑ labour demand</td>
+        <td>If each worker produces more output (e.g. through training or better technology), MRP rises → firm willing to hire more at each wage rate → DL shifts right.</td>
+      </tr>
+      <tr>
+        <td>Price of the product</td>
+        <td>↑ product price → ↑ MR → ↑ MRP → ↑ labour demand</td>
+        <td>MRP = MPP × MR. If the price of the final good rises, MR rises → MRP rises at every employment level → firm demands more labour.</td>
+      </tr>
+      <tr>
+        <td>Wage rate relative to price of capital</td>
+        <td>↑ wage relative to capital cost → ↓ labour demand (substitution to capital)</td>
+        <td>If wages rise relative to capital prices, firms substitute capital for labour (automation). e.g. Rising minimum wage → supermarkets invest in self-checkout machines → fewer checkout staff demanded.</td>
+      </tr>
+    </table>
+    </div>
+
+    <h2>Elasticity of Demand for Labour (ELD)</h2>
+    <div class="def-box"><strong>Elasticity of Demand for Labour:</strong> Measures the responsiveness of the quantity of labour demanded to a change in the wage rate. ELD = % change in quantity of labour demanded ÷ % change in wage rate. Always negative (higher wages → less labour demanded).</div>
+    <div class="formula">ELD = % ΔQ<sub>L</sub> demanded / % ΔWage
+<span>// ELD &lt; 1 (inelastic): wage rise causes proportionally smaller fall in employment</span>
+<span>// ELD > 1 (elastic): wage rise causes proportionally larger fall in employment</span></div>
+
+    <h3>Factors Making Demand for Labour MORE Inelastic</h3>
+    <div class="table-wrap">
+    <table>
+      <tr><th>Factor</th><th>Explanation</th></tr>
+      <tr><td>Labour is a small proportion of total costs</td><td>If wages are a tiny fraction of total costs (e.g. a highly capital-intensive firm), even a large wage rise has little impact on total cost → firm doesn't need to cut many workers. Marshall's Rule: the smaller the proportion of total cost, the more inelastic.</td></tr>
+      <tr><td>Inelastic demand for the final product</td><td>If consumers continue buying the product despite price rises (inelastic product demand), firms pass on wage cost increases and maintain employment. Elastic product demand → price rises cause large falls in sales → more workers laid off.</td></tr>
+      <tr><td>Difficulty of substituting capital for labour</td><td>In some occupations (e.g. surgeons, social workers), capital cannot easily replace workers — labour is an essential input. ELD is therefore inelastic. Highly automatable jobs → elastic ELD.</td></tr>
+      <tr><td>Short time period</td><td>In the short run, it is costly and time-consuming to restructure production (install machinery, retrain workers) → firms cannot quickly reduce labour in response to wage rises → inelastic. In the long run, adjustment is easier → more elastic ELD.</td></tr>
+    </table>
+    </div>
+    <div class="exam-tip">Marshall's Four Rules of Derived Demand determine ELD: (1) elasticity of demand for final product; (2) ease of substitution by capital; (3) labour's share of total cost; (4) elasticity of supply of other factors. These are frequently tested — learn them as a framework.</div>
+
+  </div>
+</div>
+
+<!-- ================================ -->
+<!-- S2: SUPPLY OF LABOUR -->
+<!-- ================================ -->
+<div class="section-block" id="s2">
+  <div class="section-header" onclick="toggleSection(this)">
+    <span class="section-num">02</span>
+    <span class="section-title">The Supply of Labour</span>
+    <span class="toggle-icon">▼</span>
+  </div>
+  <div class="section-body">
+
+    <h2>Labour Supply Basics</h2>
+    <div class="def-box"><strong>Supply of Labour:</strong> The number of workers willing and able to work in a particular occupation or market at each wage rate. The labour supply curve is typically upward sloping — higher wages attract more workers into the occupation (and encourage existing workers to offer more hours).</div>
+    <p>Supply of labour to a particular occupation depends on both the overall size of the labour force AND the willingness of workers to enter that specific occupation (non-monetary factors matter greatly — working conditions, status, required qualifications).</p>
+
+    <h2>Factors Influencing the Supply of Labour to an Occupation</h2>
+    <div class="table-wrap">
+    <table>
+      <tr><th>Factor</th><th>Effect on Labour Supply</th><th>Explanation</th></tr>
+      <tr>
+        <td>Size of population</td>
+        <td>↑ population → ↑ labour supply (SL shifts right)</td>
+        <td>A larger working-age population increases the pool of potential workers. Ageing population reduces working-age share → SL shifts left. Younger population or baby boom → more entrants → SL shifts right.</td>
+      </tr>
+      <tr>
+        <td>Net migration</td>
+        <td>Net inward migration → ↑ labour supply<br>Net outward migration → ↓ labour supply</td>
+        <td>Immigration increases the size of the labour force, particularly in specific occupations (e.g. EU workers in UK agriculture, healthcare). This shifts SL right, putting downward pressure on wages if demand is unchanged. Brain drain (emigration of skilled workers) → SL shifts left.</td>
+      </tr>
+      <tr>
+        <td>Income tax rates</td>
+        <td>↑ income tax → ↓ real take-home pay → may ↓ supply of labour</td>
+        <td>Higher income tax reduces the net financial reward from working. At the margin, this may discourage participation in the labour market or reduce hours worked → SL shifts left. But: income effect may cause workers to work MORE to maintain living standards (ambiguous effect).</td>
+      </tr>
+      <tr>
+        <td>Level of welfare benefits</td>
+        <td>↑ benefits → ↓ incentive to work → may ↓ labour supply</td>
+        <td>High out-of-work benefits reduce the opportunity cost of not working — they create a "benefits trap." Workers may find the gap between in-work income (after tax) and out-of-work benefits too small to justify working. SL shifts left. However, effect is debated — empirical evidence is mixed.</td>
+      </tr>
+      <tr>
+        <td>Government regulations</td>
+        <td>Can increase or decrease labour supply depending on the regulation</td>
+        <td>Minimum age to work, compulsory schooling age, health and safety regulations, working time directives — all affect who can enter the labour market and how many hours can be worked. Immigration rules directly control the supply of foreign workers. Extending the retirement age increases the labour force participation of older workers → SL shifts right.</td>
+      </tr>
+      <tr>
+        <td>Trade unions</td>
+        <td>May restrict supply of labour (closed shop) or have little effect on overall supply</td>
+        <td>Unions can act as a monopoly supplier of labour — restricting entry to a profession (via closed shop agreements, licensing requirements backed by union power) → SL shifts left → upward pressure on wages. In monopsony labour markets, unions counter-balance employer power rather than restricting supply.</td>
+      </tr>
+    </table>
+    </div>
+
+    <h2>Non-Monetary Factors Affecting Labour Supply</h2>
+    <p>Workers don't only respond to wages — the decision to enter an occupation is also influenced by:</p>
+    <p>① <strong>Working conditions</strong> — dangerous, dirty or unsocial hours jobs require a compensating wage differential to attract workers. ② <strong>Status and social esteem</strong> — high-status professions (doctors, lawyers) attract supply even at lower financial reward than pure market wages. ③ <strong>Required qualifications and training</strong> — long training periods (surgeons: 10+ years) restrict supply in the short run regardless of wage. ④ <strong>Geographic location</strong> — remote or undesirable locations reduce supply (compensating differential needed). ⑤ <strong>Job security</strong> — insecure jobs require higher wages to attract workers.</p>
+    <div class="def-box"><strong>Compensating Wage Differential:</strong> The additional wage premium required to attract workers to jobs with undesirable characteristics (danger, poor conditions, inconvenient hours) compared to otherwise identical jobs.</div>
+
+    <h2>Individual Labour Supply and the Backward-Bending Curve</h2>
+    <p>An individual worker's supply of hours has two competing effects when wages rise:</p>
+    <p>① <strong>Substitution effect:</strong> Higher wages make leisure more expensive (opportunity cost of not working rises) → worker substitutes work for leisure → works MORE hours. ② <strong>Income effect:</strong> Higher wages mean the same income can be earned in fewer hours → worker can "afford" more leisure → works FEWER hours.</p>
+    <p>At low wages, substitution effect dominates → upward-sloping supply. At high wages, income effect dominates → supply curve bends backward (worker chooses more leisure despite higher wages). The individual labour supply curve is therefore <strong>backward-bending</strong>.</p>
+    <div class="exam-tip">The backward-bending labour supply curve is a classic diagram — draw it as an upward-sloping curve that bends back to the left at high wage levels. Label the substitution effect (SE > IE → slope upward) and income effect (IE > SE → slope backward). Examiners reward this analysis heavily.</div>
+
+    <h2>Elasticity of Supply of Labour (ESL)</h2>
+    <div class="def-box"><strong>Elasticity of Supply of Labour:</strong> Measures the responsiveness of the quantity of labour supplied to a change in the wage rate. ESL = % change in quantity supplied ÷ % change in wage rate. Always positive (higher wages → more workers supplied).</div>
+
+    <h3>Factors Making Supply of Labour MORE Elastic</h3>
+    <div class="table-wrap">
+    <table>
+      <tr><th>Factor → More Elastic</th><th>Factor → More Inelastic</th></tr>
+      <tr><td>Low or no qualifications/training required → large pool of potential workers can quickly enter</td><td>Long training periods required (doctors, pilots, lawyers) → supply cannot quickly respond to wage rises</td></tr>
+      <tr><td>Workers are geographically mobile → can move from other areas when wages rise</td><td>Workers tied to specific locations (family, housing costs) → supply unresponsive to wage changes</td></tr>
+      <tr><td>Job has similar skills to other occupations → easy to transfer from related jobs</td><td>Highly specialist skills with no transferable equivalent → small pool of qualified workers</td></tr>
+      <tr><td>Part-time or casual work → people can easily increase or decrease hours</td><td>Full-time specialist occupation → fixed supply in short run</td></tr>
+      <tr><td>Longer time period → training can be completed, more workers enter</td><td>Short time period → supply fixed regardless of wage changes</td></tr>
+    </table>
+    </div>
+
+  </div>
+</div>
+
+<!-- ================================ -->
+<!-- S3: WAGE DETERMINATION -->
+<!-- ================================ -->
+<div class="section-block" id="s3">
+  <div class="section-header" onclick="toggleSection(this)">
+    <span class="section-num">03</span>
+    <span class="section-title">Determination of Wage Rates</span>
+    <span class="toggle-icon">▼</span>
+  </div>
+  <div class="section-body">
+
+    <h2>Competitive Labour Market Equilibrium</h2>
+    <div class="def-box"><strong>Competitive Labour Market:</strong> Many employers (buyers of labour) and many workers (sellers of labour) — neither side has market power. Wage is determined by the intersection of labour demand (DL) and labour supply (SL). Both employers and workers are wage takers.</div>
+    <div class="formula">Equilibrium: DL = SL → Equilibrium wage W* and employment L*
+If W > W*: labour surplus (unemployment) → wage falls back to W*
+If W &lt; W*: labour shortage → wage rises back to W*</div>
+
+    <h2>Causes of Changes in Equilibrium Wage and Employment</h2>
+    <h3>Shifts in Labour Demand</h3>
+    <div class="table-wrap">
+    <table>
+      <tr><th>Cause</th><th>Effect on DL</th><th>Impact on W* and L*</th></tr>
+      <tr><td>↑ demand for final product</td><td>DL shifts right</td><td>W* rises, L* rises</td></tr>
+      <tr><td>↑ labour productivity (e.g. training, technology)</td><td>DL shifts right (MRP rises)</td><td>W* rises, L* rises</td></tr>
+      <tr><td>↑ price of product</td><td>DL shifts right (MRP rises)</td><td>W* rises, L* rises</td></tr>
+      <tr><td>↑ price of capital (capital becomes more expensive)</td><td>DL shifts right (firms substitute labour for capital)</td><td>W* rises, L* rises</td></tr>
+      <tr><td>Automation / ↓ cost of capital</td><td>DL shifts left (capital substituted for labour)</td><td>W* falls, L* falls</td></tr>
+      <tr><td>↓ demand for final product</td><td>DL shifts left</td><td>W* falls, L* falls</td></tr>
+    </table>
+    </div>
+
+    <h3>Shifts in Labour Supply</h3>
+    <div class="table-wrap">
+    <table>
+      <tr><th>Cause</th><th>Effect on SL</th><th>Impact on W* and L*</th></tr>
+      <tr><td>Net inward migration</td><td>SL shifts right</td><td>W* falls, L* rises</td></tr>
+      <tr><td>↑ population / more school leavers</td><td>SL shifts right</td><td>W* falls, L* rises</td></tr>
+      <tr><td>↓ income tax (higher take-home pay)</td><td>SL shifts right</td><td>W* falls, L* rises</td></tr>
+      <tr><td>↑ welfare benefits (reduced work incentive)</td><td>SL shifts left</td><td>W* rises, L* falls</td></tr>
+      <tr><td>Trade union restricting entry (closed shop)</td><td>SL shifts left</td><td>W* rises, L* falls</td></tr>
+      <tr><td>Extended retirement age</td><td>SL shifts right</td><td>W* falls, L* rises</td></tr>
+    </table>
+    </div>
+
+    <h2>Trade Unions and Wage Setting</h2>
+    <div class="def-box"><strong>Trade Union:</strong> An organisation of workers that collectively bargains with employers over wages, conditions, and employment. A trade union acts as a monopoly supplier of labour — it can restrict supply and push wages above the competitive equilibrium.</div>
+    <h3>Trade Union as Wage Setter</h3>
+    <p>In a competitive labour market, a trade union that successfully restricts labour supply (shifts SL left) or negotiates a wage above equilibrium will:</p>
+    <p>① Raise the wage rate above W* → higher wages for those employed. ② Reduce the quantity of labour employed (L falls) → some workers excluded from the market. ③ Create unemployment at the union wage if wage > market clearing wage.</p>
+    <div class="def-box"><strong>Trade Union in Monopsony:</strong> A trade union bargaining against a monopsonist employer can actually raise BOTH wages AND employment — countering the monopsonist's wage suppression. This is the bilateral monopoly model.</div>
+    <div class="exam-tip">The bilateral monopoly (trade union vs monopsonist) is an important evaluation point for any question about trade unions or minimum wages. In monopsony, the standard competitive market result (higher wages = lower employment) does NOT hold — unions and minimum wages can increase both wages and employment.</div>
+
+    <h2>Wage Differentials</h2>
+    <p>In competitive markets, wages would tend to equalise across occupations (workers move to highest-paying jobs). In reality, large and persistent wage differentials exist. Reasons include:</p>
+    <div class="table-wrap">
+    <table>
+      <tr><th>Reason for Wage Differential</th><th>Explanation</th></tr>
+      <tr><td>Differences in MRP (productivity)</td><td>Workers with higher productivity generate more revenue for employers → employers willing to pay more. e.g. Premier League footballers vs Sunday league players.</td></tr>
+      <tr><td>Compensating differentials</td><td>Unpleasant, dangerous, or unsocial jobs must pay a premium to attract workers (e.g. night shift work, deep-sea oil rigs).</td></tr>
+      <tr><td>Human capital differences</td><td>Educated and trained workers have higher productivity → command higher wages. Investment in education/training raises long-run earning potential.</td></tr>
+      <tr><td>Barriers to entry / trade unions</td><td>Restrictions on entry to a profession (e.g. bar exam, medical licensing) limit supply → wages remain above competitive level. Unions negotiate above-market wages for members.</td></tr>
+      <tr><td>Discrimination</td><td>Workers of equal productivity paid differently based on gender, race, age, etc. — a source of wage differential that cannot be explained by economic factors.</td></tr>
+      <tr><td>Geographical immobility</td><td>Workers unable to move to high-wage areas → local wage differentials persist rather than being arbitraged away.</td></tr>
+      <tr><td>Occupational immobility</td><td>Workers unable to retrain for higher-wage occupations → skill premium persists. e.g. Coal miners cannot easily become software engineers.</td></tr>
+    </table>
+    </div>
+
+    <h2>Wage Setting in the Public Sector and State-Owned Enterprises</h2>
+    <p>Public sector wages are not determined purely by market forces. Instead:</p>
+    <p>① <strong>Government as monopsonist buyer:</strong> The government is often the only (or dominant) employer in specific public services (NHS nurses, teachers, police, military). This gives it monopsony power — ability to set wages below the competitive market level. ② <strong>Political and budgetary constraints:</strong> Public sector pay rises are subject to government spending decisions, inflation targets, and affordability reviews — not just supply and demand. Pay freezes and pay caps have been used as fiscal austerity tools (UK 2010-2018). ③ <strong>Pay review bodies:</strong> Independent pay review bodies (e.g. NHS Pay Review Body, School Teachers' Review Body) make recommendations based on inflation, recruitment/retention, and affordability. Government is not obliged to accept recommendations. ④ <strong>Trade union influence:</strong> Strong public sector unions (e.g. UNISON, NEU, RCN) engage in collective bargaining and industrial action to push wages above government-set levels. ⑤ <strong>Comparability principle:</strong> Some public sector pay is set with reference to private sector comparator wages to maintain recruitment and retention.</p>
+    <div class="exam-tip">Public sector wage setting is a real-world application of monopsony theory — the government uses its buyer power to keep wages lower than a competitive market would set. Evaluation: pay restraint saves taxpayer money but reduces recruitment/retention and may harm public service quality. Recent UK strikes (NHS, teachers, rail) are excellent contemporary examples.</div>
+
+  </div>
+</div>
+
+<!-- ================================ -->
+<!-- S4: MARKET FAILURE IN LABOUR -->
+<!-- ================================ -->
+<div class="section-block" id="s4">
+  <div class="section-header" onclick="toggleSection(this)">
+    <span class="section-num">04</span>
+    <span class="section-title">Market Failure in the Labour Market</span>
+    <span class="toggle-icon">▼</span>
+  </div>
+  <div class="section-body">
+
+    <h2>Geographical Immobility of Labour</h2>
+    <div class="def-box"><strong>Geographical Immobility:</strong> The inability or unwillingness of workers to move from one location to another to take up employment. This prevents the labour market from clearing efficiently — wages and unemployment rates differ persistently across regions.</div>
+
+    <h3>Causes of Geographical Immobility</h3>
+    <div class="table-wrap">
+    <table>
+      <tr><th>Cause</th><th>Explanation</th></tr>
+      <tr><td>High housing costs in destination area</td><td>Workers in low-wage regions cannot afford to buy or rent in high-wage cities. Regional house price differences are the single largest barrier to geographical mobility in the UK. e.g. London vs Northeast England housing cost differential.</td></tr>
+      <tr><td>Family and social ties</td><td>Workers are reluctant to leave family networks, friends, and community roots — the non-financial costs of moving are high. Particularly affects older workers and those with elderly dependants.</td></tr>
+      <tr><td>Children's schooling</td><td>Parents reluctant to disrupt children's education by moving to a new area, especially at key academic stages (GCSE/A-Level years).</td></tr>
+      <tr><td>Information failures</td><td>Workers in declining regions may not know about job opportunities elsewhere — asymmetric information prevents efficient reallocation. This is a market failure (information problem).</td></tr>
+      <tr><td>Regional cultural and linguistic differences</td><td>Moving to a very different region (or country) involves cultural adjustment costs — particularly for international migration.</td></tr>
+      <tr><td>Cost of moving itself</td><td>Removal costs, estate agent fees, stamp duty — the transaction costs of moving are substantial and act as a financial barrier, especially for low-income workers.</td></tr>
+    </table>
+    </div>
+
+    <h3>Consequences of Geographical Immobility</h3>
+    <div class="pro-con">
+      <div class="con"><strong>Economic Consequences</strong>
+        <li>Structural unemployment persists in declining regions (e.g. former mining/steel areas) despite job vacancies elsewhere</li>
+        <li>Regional wage inequality — high wages in prosperous areas not arbitraged away by migration</li>
+        <li>Labour shortages in growing sectors/regions coexist with surpluses in declining areas</li>
+        <li>GDP below potential — underutilisation of labour resource</li>
+        <li>Firms in prosperous areas face higher wage costs (tight local labour market) due to limited in-migration</li>
+      </div>
+      <div class="con"><strong>Social Consequences</strong>
+        <li>Deprivation and long-term unemployment in de-industrialised regions</li>
+        <li>Social and community decline in areas losing working-age population</li>
+        <li>Overheating in destination areas — congestion, pressure on housing and public services</li>
+        <li>Political alienation in "left-behind" regions — contributes to regional economic inequality and resentment</li>
+      </div>
+    </div>
+
+    <h3>Government Policies to Address Geographical Immobility</h3>
+    <p>① Regional policy — enterprise zones, business rate relief, government investment in infrastructure in lagging regions. ② Housing policy — affordable housing programmes to lower cost barriers in prosperous areas. ③ Improving information — government job matching services (JobCentre Plus). ④ Regional transport investment — HS2, Northern Powerhouse Rail — reducing effective distance between regions. ⑤ Education and skills investment in declining regions to improve local job creation.</p>
+
+    <h2>Occupational Immobility of Labour</h2>
+    <div class="def-box"><strong>Occupational Immobility:</strong> The inability or unwillingness of workers to move between different types of jobs or occupations — particularly from declining industries to growing ones. Results in structural unemployment and skills mismatches.</div>
+
+    <h3>Causes of Occupational Immobility</h3>
+    <div class="table-wrap">
+    <table>
+      <tr><th>Cause</th><th>Explanation</th></tr>
+      <tr><td>Lack of transferable skills</td><td>Workers whose skills are highly specific to a declining industry (e.g. coal miners, steelworkers, print workers) cannot easily apply those skills in growing sectors (e.g. software, healthcare). Non-transferable human capital becomes worthless when an industry declines.</td></tr>
+      <tr><td>Cost and time of retraining</td><td>Retraining for a new occupation requires time, money, and often a period of reduced income. For older workers with limited remaining working years, the return on retraining investment may not justify the cost.</td></tr>
+      <tr><td>Educational barriers</td><td>Entry to many growing occupations (e.g. nursing, engineering, teaching) requires formal qualifications that take years to obtain — immediate transition is impossible.</td></tr>
+      <tr><td>Age and motivation</td><td>Older workers may be less willing to retrain or acquire new skills. Social norms around career paths can also deter occupational change.</td></tr>
+      <tr><td>Discrimination</td><td>Workers from certain demographic groups may face barriers entering some occupations despite being qualified — limiting occupational mobility.</td></tr>
+      <tr><td>Licences and professional entry requirements</td><td>Some occupations require professional registration, exams, or apprenticeships — these create supply restrictions and slow occupational transitions.</td></tr>
+    </table>
+    </div>
+
+    <h3>Consequences of Occupational Immobility</h3>
+    <div class="pro-con">
+      <div class="con"><strong>Economic Consequences</strong>
+        <li>Structural unemployment — workers unemployed not because demand is insufficient overall but because they lack skills for available jobs</li>
+        <li>Wage inequality — skills premium rises as demand for skilled workers grows faster than supply can adjust</li>
+        <li>Labour shortages in growing sectors (tech, healthcare, green energy) despite unemployment in declining sectors</li>
+        <li>Productivity loss — misallocated labour resources</li>
+        <li>Government spending rises — higher unemployment benefit payments in structurally unemployed regions/sectors</li>
+      </div>
+      <div class="con"><strong>Social Consequences</strong>
+        <li>Long-term unemployment → deskilling, mental health problems, social exclusion</li>
+        <li>Intergenerational effects — children of unemployed parents more likely to face labour market disadvantage</li>
+        <li>Regional concentration — occupational immobility often overlaps with geographical immobility, creating concentrated deprivation in specific communities</li>
+      </div>
+    </div>
+
+    <h3>Government Policies to Address Occupational Immobility</h3>
+    <p>① <strong>Education and training:</strong> Investment in vocational qualifications, apprenticeships, and reskilling programmes (e.g. Lifetime Skills Guarantee). ② <strong>Active labour market policies:</strong> Job-seeking assistance, career counselling, subsidised training through JobCentre Plus. ③ <strong>Subsidising retraining:</strong> Government-funded adult education, Skills Bootcamps (UK), free courses for unemployed workers. ④ <strong>Universal Credit design:</strong> Ensure the welfare system incentivises retraining rather than passive benefit receipt. ⑤ <strong>Employer incentives:</strong> Tax credits or subsidies for firms that invest in employee training and development.</p>
+
+    <div class="div"></div>
+
+    <h3>Comparing Geographical vs Occupational Immobility</h3>
+    <div class="table-wrap">
+    <table>
+      <tr><th>Dimension</th><th>Geographical Immobility</th><th>Occupational Immobility</th></tr>
+      <tr><td>Core barrier</td><td>Cannot/won't move location</td><td>Cannot/won't change occupation</td></tr>
+      <tr><td>Primary cause</td><td>Housing costs, family ties</td><td>Lack of transferable skills, cost of retraining</td></tr>
+      <tr><td>Type of unemployment</td><td>Structural (regional)</td><td>Structural (sectoral)</td></tr>
+      <tr><td>Key policy</td><td>Regional investment, affordable housing</td><td>Education, retraining, active labour market policy</td></tr>
+      <tr><td>Interaction</td><td colspan="2">Both often occur simultaneously — a redundant steelworker in Sheffield faces both occupational AND geographical immobility, making their labour market situation especially difficult.</td></tr>
+    </table>
+    </div>
+    <div class="exam-tip">For immobility questions, always link to the concept of structural unemployment (different from cyclical or frictional unemployment). Distinguish carefully: geographical immobility = right job, wrong place; occupational immobility = right place, wrong skills. Examiners expect this precision.</div>
+
+  </div>
+</div>
+
+<!-- ================================ -->
+<!-- PAST PAPER QUESTIONS -->
+<!-- ================================ -->
+<div class="section-block" id="pp">
+  <div class="section-header" onclick="toggleSection(this)">
+    <span class="section-num">PP</span>
+    <span class="section-title">Past Paper Questions &amp; Model Answers</span>
+    <span class="toggle-icon">▼</span>
+  </div>
+  <div class="section-body">
+    <p style="color:var(--muted);font-size:0.84rem;margin-bottom:1.5rem;">Try answering before revealing the model answer. ↓</p>
+
+    <div class="question-card">
+      <div class="q-header" onclick="toggleQ(this)">
+        <span class="q-marks">4 MARKS</span>
+        <span class="q-text">Explain what is meant by the statement that "labour is a derived demand."</span>
+        <span class="tag tag-yr">Jun 2019</span>
+      </div>
+      <div class="q-body">
+        <div class="answer-section"><h4>Model Answer</h4>
+          <p>Labour is described as a derived demand because workers are not employed for their own sake but because of the demand for the goods and services they produce. The demand for labour is therefore derived indirectly from the demand for the final product. For example, if consumer demand for new houses rises, construction firms will increase their demand for bricklayers, electricians, and architects — not because workers are valued directly, but because their output (houses) is demanded. Conversely, if demand for the final product falls — such as a decline in demand for printed newspapers — demand for the labour (journalists, press operators) falls alongside it. This means labour demand is inseparable from product market conditions.</p>
+        </div>
+        <div class="mark-scheme"><strong>Mark Scheme:</strong> 1 mark: demand for labour is indirect/dependent on demand for final product. 1 mark: link to product market (DL rises when product demand rises). 1 mark: specific example with correct causal chain. 1 mark: implication (labour market affected by product market changes).</div>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <div class="q-header" onclick="toggleQ(this)">
+        <span class="q-marks">4 MARKS</span>
+        <span class="q-text">Explain TWO factors that would cause the supply of labour to a particular occupation to increase.</span>
+        <span class="tag tag-yr">Jan 2021</span>
+      </div>
+      <div class="q-body">
+        <div class="answer-section"><h4>Model Answer</h4>
+          <p><strong>Factor 1 — Net inward migration:</strong> An increase in net immigration raises the overall size of the working-age population, expanding the pool of workers available for any given occupation. Specifically, if migrants have skills relevant to a particular sector (e.g. EU nurses in the NHS, agricultural workers in UK farms), the supply of labour to that occupation shifts rightward, putting downward pressure on wages if demand is unchanged.</p>
+          <p><strong>Factor 2 — Reduction in income tax rates:</strong> A cut in income tax increases workers' real take-home pay at each wage level, raising the financial reward from working. This increases the incentive to participate in the labour market — more people choose to work rather than remain economically inactive or claim benefits — and existing workers may choose to work more hours. The supply of labour to the occupation shifts rightward.</p>
+        </div>
+        <div class="mark-scheme"><strong>Mark Scheme:</strong> 2 marks per factor: 1 mark identifying the factor; 1 mark explaining the mechanism by which it increases labour supply. Generic answers without mechanism capped at 1 mark per factor.</div>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <div class="q-header" onclick="toggleQ(this)">
+        <span class="q-marks">8 MARKS</span>
+        <span class="q-text">Explain, using a diagram, how a trade union can raise the wages of its members above the competitive equilibrium.</span>
+        <span class="tag tag-yr">Jun 2022</span>
+      </div>
+      <div class="q-body">
+        <div class="answer-section"><h4>Model Answer</h4>
+          <p><strong>Diagram:</strong> Draw a standard competitive labour market with downward-sloping DL and upward-sloping SL intersecting at equilibrium W* and L*. Then show the union restricting supply — shift SL left to SL₂. The new equilibrium shows a higher wage W₂ but lower employment L₂. Alternatively, show a union-imposed minimum wage W<sub>u</sub> above W* as a horizontal floor — employment falls from L* to L₁ (firms demand fewer workers at the higher wage), but union members who retain employment receive higher pay.</p>
+          <p><strong>Explanation:</strong> A trade union acts as a monopoly supplier of labour. It can raise wages through two main mechanisms. First, by restricting the supply of labour to an occupation — through closed shop agreements, licensing requirements, or limiting membership — the union shifts the supply curve leftward. With the same labour demand curve, a leftward supply shift raises the equilibrium wage. Second, the union can use collective bargaining and the threat of industrial action (strikes) to negotiate a wage above the competitive market rate. Employers face a choice: pay the union wage or face a strike and loss of production. For unions with significant strike power (e.g. in industries where labour is a large share of costs or output is time-sensitive), this can secure wages well above W*. The cost is reduced employment — at the higher wage, firms demand fewer workers than at the competitive equilibrium.</p>
+        </div>
+        <div class="mark-scheme"><strong>Mark Scheme:</strong> Up to 3 marks for labelled diagram (DL, SL, equilibrium, union wage above W*). 2 marks for supply restriction mechanism with chain of reasoning. 2 marks for collective bargaining/strike threat explanation. 1 mark for noting the employment trade-off. Must show the diagram to access full marks.</div>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <div class="q-header" onclick="toggleQ(this)">
+        <span class="q-marks">4 MARKS</span>
+        <span class="q-text">Explain TWO causes of geographical immobility of labour.</span>
+        <span class="tag tag-yr">Jan 2020</span>
+      </div>
+      <div class="q-body">
+        <div class="answer-section"><h4>Model Answer</h4>
+          <p><strong>Cause 1 — High housing costs in destination areas:</strong> Workers in low-wage regions may be unable to afford housing in areas where job vacancies exist. For example, a worker in the northeast of England facing unemployment cannot easily relocate to London because housing costs (rental and purchase prices) are far higher than they can afford from their savings or expected wages, even if wages in London are nominally higher. The real net financial gain from moving is insufficient to justify the move.</p>
+          <p><strong>Cause 2 — Family and social ties:</strong> Workers are often reluctant to uproot themselves from established family networks, friendships, and community bonds. The non-financial costs of moving — leaving elderly parents, disrupting children's schooling, losing social support networks — are substantial and may outweigh the financial gains from relocating to a higher-wage area. This is a rational decision given that wellbeing depends on more than just income.</p>
+        </div>
+        <div class="mark-scheme"><strong>Mark Scheme:</strong> 2 marks per cause: 1 mark identifying; 1 mark explaining the mechanism preventing mobility. Answers must explain WHY workers cannot/don't move — not just list barriers.</div>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <div class="q-header" onclick="toggleQ(this)">
+        <span class="q-marks">8 MARKS</span>
+        <span class="q-text">Explain TWO factors that influence the elasticity of demand for labour.</span>
+        <span class="tag tag-yr">Jun 2021</span>
+      </div>
+      <div class="q-body">
+        <div class="answer-section"><h4>Model Answer</h4>
+          <p><strong>Factor 1 — Ease of substituting capital for labour:</strong> If technology allows capital (machinery, software) to easily replace workers, then when wages rise firms can quickly switch to capital-intensive production methods — the quantity of labour demanded falls significantly in response to a wage rise, making demand elastic. For example, in supermarket checkout operations, rising minimum wages have incentivised investment in self-checkout machines, substantially reducing checkout staff demand. Conversely, in occupations where capital cannot substitute for human judgement or care (e.g. surgeons, social workers), demand is highly inelastic — wages can rise significantly without large falls in employment.</p>
+          <p><strong>Factor 2 — Elasticity of demand for the final product:</strong> Labour demand is derived from product demand. If the final product has inelastic demand (consumers continue to buy despite price rises), firms can pass on wage cost increases as higher prices without losing many customers — they therefore do not need to cut employment significantly. This makes demand for labour inelastic. If product demand is elastic (consumers switch to substitutes when prices rise), wage cost increases → price rises → large falls in sales → firms must cut employment significantly → demand for labour is elastic. For example, demand for branded luxury goods is more inelastic than for generic consumer products → labour demand in luxury goods production is more inelastic.</p>
+        </div>
+        <div class="mark-scheme"><strong>Mark Scheme:</strong> 4 marks per factor: 1 mark identifying; 2 marks explaining mechanism linking factor to elasticity; 1 mark example or developed context. Answers must explain the mechanism — not just state the factor.</div>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <div class="q-header" onclick="toggleQ(this)">
+        <span class="q-marks">4 MARKS</span>
+        <span class="q-text">Explain the difference between geographical and occupational immobility of labour.</span>
+        <span class="tag tag-yr">Jun 2023</span>
+      </div>
+      <div class="q-body">
+        <div class="answer-section"><h4>Model Answer</h4>
+          <p>Geographical immobility occurs when workers are unable or unwilling to move from one location to another in order to take up employment — even if suitable jobs exist elsewhere. The barrier is physical relocation: high housing costs in destination areas, family ties, and moving costs prevent workers from moving to where jobs are. For example, an unemployed worker in Sunderland who cannot afford to relocate to London despite job vacancies there faces geographical immobility. Occupational immobility occurs when workers are unable or unwilling to move between different types of jobs or occupations — even if vacancies in other sectors exist in their local area. The barrier is skills mismatch: a redundant coal miner in the same town cannot easily become a software developer due to the lack of transferable skills and the cost/time of retraining. In practice, both types of immobility often occur together, intensifying structural unemployment in declining industrial areas.</p>
+        </div>
+        <div class="mark-scheme"><strong>Mark Scheme:</strong> 1 mark: geographical = location barrier; 1 mark: occupational = skills/occupation barrier; 1 mark: example for each (or one developed example showing both); 1 mark: explicit contrast — the barrier is different (location vs skills) even though the outcome (structural unemployment) is similar.</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ================================ -->
+<!-- 20-MARK QUESTIONS -->
+<!-- ================================ -->
+<div class="section-block" id="twenty">
+  <div class="section-header" onclick="toggleSection(this)">
+    <span class="section-num">20M</span>
+    <span class="section-title">Top 10 Most Common 20-Mark Questions</span>
+    <span class="toggle-icon">▼</span>
+  </div>
+  <div class="section-body">
+    <p style="color:var(--muted);font-size:0.84rem;margin-bottom:2rem;">Full essay plans with key arguments, counterarguments, and evaluative conclusions for Band 4 marks. ↓</p>
+
+    <div class="question-card">
+      <div class="q-header" onclick="toggleQ(this)">
+        <span class="q-marks">20 MARKS</span>
+        <span class="q-text">Q1. Evaluate the factors that determine the level of wages in a particular occupation.</span>
+      </div>
+      <div class="q-body">
+        <div class="answer-section"><h4>Essay Plan</h4>
+          <p><strong>Demand-side factors (MRP theory):</strong> Wages reflect the MRP of labour — determined by productivity and the price of the final product. High-MRP workers (e.g. top surgeons, Premier League footballers) command high wages because each unit of their labour generates enormous revenue. Derived demand: occupations tied to high-demand products pay well (e.g. tech workers as software demand booms).</p>
+          <p><strong>Supply-side factors:</strong> Long training periods restrict supply → inelastic SL → higher wages (doctors, barristers). Dangerous/unpleasant jobs → compensating differential required. Limited geographic mobility restricts supply in local labour markets. Trade unions restrict supply and raise wages for members (nurses, teachers in UK).</p>
+          <p><strong>Market structure factors:</strong> Monopsony employer (NHS, government) → wages below competitive level. Trade union as monopoly supplier → wages above competitive level. In bilateral monopoly, outcome determined by relative bargaining power.</p>
+          <p><strong>Evaluation — non-market factors:</strong> Discrimination: women and minorities often paid less than MRP theory would predict — market failure. Public sector wages set politically, not by MRP (teachers and nurses arguably underpaid relative to private sector comparators given their productivity). Minimum wage sets a floor below which market cannot clear — affects low-productivity occupations most. Cultural and social values: some high-social-value jobs (carers, nurses) are historically underpaid relative to financial workers of equal education — market doesn't fully capture social value.</p>
+          <p><strong>Conclusion:</strong> Wages are primarily determined by the interaction of MRP (demand) and supply conditions — but market imperfections (discrimination, monopsony, trade unions, political setting of public sector pay) mean actual wages frequently diverge from the theoretically efficient MRP-based competitive outcome. The most important factors vary by occupation: for market-traded professional services, MRP dominates; for public services, political and institutional factors may be more important than supply and demand alone.</p>
+        </div>
+        <div class="mark-scheme"><strong>Key evaluation:</strong> MRP theory as the baseline, then systematically identify reasons why actual wages deviate from it (monopsony, unions, discrimination, political setting, compensating differentials).</div>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <div class="q-header" onclick="toggleQ(this)">
+        <span class="q-marks">20 MARKS</span>
+        <span class="q-text">Q2. "Trade unions always benefit workers." Evaluate this view.</span>
+      </div>
+      <div class="q-body">
+        <div class="answer-section"><h4>Essay Plan</h4>
+          <p><strong>Ways trade unions benefit workers:</strong> Collective bargaining raises wages above competitive equilibrium (shift SL left or impose wage floor). Improve working conditions — health and safety standards, hours limits. Job security — unions make it harder to dismiss workers unfairly. Bilateral monopoly: against a monopsonist employer, unions raise BOTH wages AND employment (counter-balancing monopsony). Information and legal support — unions represent workers in disputes and grievances. Historical record: union density strongly correlated with lower wage inequality (Scandinavian model).</p>
+          <p><strong>Ways trade unions may NOT benefit workers:</strong> ① Higher union wages → firms demand fewer workers (movement along DL) → some workers lose jobs → benefits insiders at expense of outsiders. ② Unions may prioritise the interests of existing (older, full-time, male) members over newer, part-time, or minority workers — insider-outsider model. ③ Restrictive practices and over-manning (protecting jobs that technology should replace) → long-run reduces competitiveness → firm eventually forced to close → all workers lose jobs. ④ Closed shops: restrict entry to occupation → some workers excluded from higher-wage employment altogether. ⑤ Industrial action (strikes) → workers lose income during strike; may damage firm's competitiveness long-term → job losses eventually. ⑥ Weaker unions in globalised economy: firms can relocate production to low-union countries → union bargaining power has declined.</p>
+          <p><strong>Evaluation — context matters:</strong> In monopsony labour markets (NHS, schools, local government), unions are unambiguously beneficial — they correct a market failure and raise both wages and employment. In competitive markets, the standard trade-off applies (higher wages for members vs fewer jobs for non-members). In very competitive product markets, unions pushing wages above market level risk firm closures. Unions are most beneficial where monopsony or significant market power on the employer side exists.</p>
+          <p><strong>Conclusion:</strong> Trade unions benefit the workers they represent in the short run, particularly in sectors with monopsony employers. However, the word "always" is too strong — some workers (those priced out of employment by union wage floors, or excluded by closed shops) are harmed. The net effect depends on the market structure: unions are more beneficial in monopsonistic markets and harmful in competitive ones where the employment trade-off is significant.</p>
+        </div>
+        <div class="mark-scheme"><strong>Insider-outsider model</strong> and bilateral monopoly in monopsony are the two most impressive evaluative frameworks. Name them explicitly. The "always" qualifier must be explicitly challenged in the conclusion.</div>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <div class="q-header" onclick="toggleQ(this)">
+        <span class="q-marks">20 MARKS</span>
+        <span class="q-text">Q3. Evaluate the causes and consequences of occupational immobility of labour.</span>
+      </div>
+      <div class="q-body">
+        <div class="answer-section"><h4>Essay Plan</h4>
+          <p><strong>Causes:</strong> Lack of transferable skills — industry-specific human capital worthless in other sectors. Cost and time of retraining — long courses, lost income during transition, low return for older workers. Educational barriers — formal qualifications required for entry to many growing occupations. Age and motivation — diminishing incentive to invest in new skills near retirement. Discrimination — prevents entry to some occupations for qualified workers.</p>
+          <p><strong>Economic consequences:</strong> Structural unemployment — workers unemployed not due to demand deficiency but skills mismatch. Skills shortages in growing sectors coexist with unemployment in declining sectors. Rising wage inequality — skills premium grows as supply of skilled workers cannot quickly respond. Below-potential GDP — underutilised labour resource. Higher government spending — unemployment benefits, healthcare costs from long-term unemployment. Tax revenue falls — fewer workers in employment.</p>
+          <p><strong>Social consequences:</strong> Long-term unemployment causes deskilling, mental health deterioration, and social exclusion. Community-level effects — concentrated in former industrial towns. Intergenerational transmission of disadvantage. Political alienation in "left-behind" communities.</p>
+          <p><strong>Evaluation of policies:</strong> Retraining programmes: effective in principle but depend on quality and scale. Government-funded Skills Bootcamps (UK) — successful for some digital skills but limited reach. Incentive problem: workers must believe retraining will lead to employment — if discrimination or structural factors prevent entry, retraining investment is wasted. Time horizon: structural unemployment from rapid deindustrialisation (e.g. UK coal industry, 1980s) may persist for decades despite policy intervention — suggesting occupational immobility is a deeply entrenched problem not easily solved by short-term training provision.</p>
+          <p><strong>Conclusion:</strong> Occupational immobility is a significant form of labour market failure — its consequences (structural unemployment, inequality, social deprivation) are severe and long-lasting. While retraining and active labour market policies can reduce immobility at the margin, deep-seated structural causes mean policy solutions take decades to work. The most effective approach combines investment in education and training from a young age (preventing skills obsolescence) with active retraining programmes for displaced workers — supplemented by welfare policies that maintain dignity and incentivise rather than discourage re-entry to work.</p>
+        </div>
+        <div class="mark-scheme"><strong>Include:</strong> The distinction between structural and cyclical unemployment. UK deindustrialisation as the clearest historical example. Evaluate whether government policies actually work — not just what the policies are.</div>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <div class="q-header" onclick="toggleQ(this)">
+        <span class="q-marks">20 MARKS</span>
+        <span class="q-text">Q4. Evaluate the impact of an increase in the national minimum wage on the labour market.</span>
+      </div>
+      <div class="q-body">
+        <div class="answer-section"><h4>Essay Plan</h4>
+          <p><strong>Standard competitive model — negative effects:</strong> If minimum wage set above equilibrium wage W*, it acts as a price floor: firms demand less labour (QL falls — movement along DL); more workers want to work at higher wage (QS rises — movement along SL); result: labour surplus = unemployment. Workers priced above their MRP lose their jobs. Small businesses with thin margins most affected — may close. Disincentive for firms to create entry-level jobs.</p>
+          <p><strong>Monopsony model — positive effects:</strong> In monopsony labour markets, employer has market power to suppress wages below competitive level. Minimum wage corrects this market failure — can simultaneously raise wages AND increase employment (up to the competitive equilibrium level). This is empirically supported: Card and Krueger (1994) seminal study found no negative employment effect from New Jersey minimum wage rise vs Pennsylvania — consistent with monopsony in fast food labour markets.</p>
+          <p><strong>Other positive effects:</strong> Higher wages → increased consumer spending → higher aggregate demand → multiplier effect → may increase GDP and employment (Keynesian argument). Reduces in-work poverty and income inequality. May increase labour productivity (efficiency wage theory — higher-paid workers work harder, absent less, and are more loyal). Reduces government spending on in-work benefits (tax credits) as low-paid workers earn more.</p>
+          <p><strong>Evaluation — depends on the level set:</strong> If minimum wage is set just above the equilibrium in a monopsonistic market: net positive effects likely dominate. If set far above market clearing wage: classical unemployment more likely. UK evidence: minimum wage rises since 1999 have generally not caused significant unemployment — consistent with widespread monopsony in low-wage sectors. However, automation risk — sustained high minimum wages accelerate capital-labour substitution in the long run (self-service technology in hospitality, retail).</p>
+          <p><strong>Conclusion:</strong> The effect of a minimum wage rise depends critically on whether the labour market is competitive or monopsonistic. In monopsonistic markets (retail, hospitality, care sector), minimum wage raises wages and may increase employment — net positive. In competitive markets, it risks unemployment. Given that low-wage sectors in the UK are characterised by large employers with market power (supermarkets, fast food chains), the case for minimum wage rises is stronger than the simple competitive model suggests. Empirical evidence broadly supports this — UK minimum wage increases have not generated the unemployment predicted by the competitive model.</p>
+        </div>
+        <div class="mark-scheme"><strong>Card and Krueger (1994)</strong> is the key empirical reference. Monopsony model is the evaluative pivot — it explains why the competitive model prediction (unemployment) doesn't always materialise. Efficiency wage theory adds a further positive mechanism.</div>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <div class="q-header" onclick="toggleQ(this)">
+        <span class="q-marks">20 MARKS</span>
+        <span class="q-text">Q5. Evaluate the significance of geographical immobility of labour as a cause of regional economic inequality.</span>
+      </div>
+      <div class="q-body">
+        <div class="answer-section"><h4>Essay Plan</h4>
+          <p><strong>How geographical immobility causes regional inequality:</strong> In a perfectly mobile labour market, workers would move from low-wage/high-unemployment regions to high-wage/low-unemployment regions until wages and employment rates equalised across regions. Geographical immobility prevents this arbitrage. High housing costs in prosperous regions → workers in deprived regions cannot afford to move → wage differentials persist. Result: regions with declining industries suffer persistently high unemployment and low wages; prosperous regions face labour shortages and rising wages. UK example: London vs Northeast, Wales, or ex-mining communities — divergence has persisted for decades despite policy.</p>
+          <p><strong>How it reinforces inequality:</strong> Skills and human capital → productive workers who CAN move do so (brain drain from lagging regions) → declining regions lose their most economically valuable workers → remaining population has lower human capital → even harder to attract new businesses → self-reinforcing cycle of decline. Tax base erodes in declining regions → public services deteriorate → quality of life falls → remaining residents have even less incentive to stay.</p>
+          <p><strong>Evaluation — other causes of regional inequality are also significant:</strong> ① Historical industrial structure — regions dependent on coal, steel, shipbuilding had structural unemployment before immobility was relevant. ② Investment decisions — private firms invest in prosperous regions (agglomeration economies) not because workers are immobile but because of clustering benefits. ③ Government policy — past policy decisions (industrial location, infrastructure spending concentrated in London) created regional disparities that immobility perpetuates but didn't create. ④ Occupational immobility may be as or more important — workers can physically move but lack the skills for jobs in the destination region.</p>
+          <p><strong>Conclusion:</strong> Geographical immobility is a significant cause of persistent regional inequality — it prevents the self-correcting mechanism of labour market arbitrage from equalising wages across regions. However, it is a perpetuating factor rather than the original cause of regional disparities — which arise from structural economic change (deindustrialisation) and historical investment patterns. The most effective policies address both the root causes (regional industrial strategy, investment) and the barriers to mobility (affordable housing, transport infrastructure) simultaneously.</p>
+        </div>
+        <div class="mark-scheme"><strong>Distinguish</strong> between geographical immobility as an originating cause vs a perpetuating mechanism of regional inequality. Agglomeration economies as an alternative explanation for regional divergence — show awareness of New Economic Geography.</div>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <div class="q-header" onclick="toggleQ(this)">
+        <span class="q-marks">20 MARKS</span>
+        <span class="q-text">Q6. Evaluate the view that immigration always reduces wages for domestic workers.</span>
+      </div>
+      <div class="q-body">
+        <div class="answer-section"><h4>Essay Plan</h4>
+          <p><strong>Basic supply-side argument for lower wages:</strong> Immigration increases the supply of labour (SL shifts right). With the same demand for labour, a rightward supply shift reduces the equilibrium wage. Workers in sectors dominated by immigrant labour may face direct wage competition — basic supply and demand model predicts wage falls.</p>
+          <p><strong>Why wages may NOT fall (evaluation):</strong> ① Demand effect: immigrants are also consumers — they increase aggregate demand for goods and services → labour demand rises alongside supply → DL also shifts right → net effect on wages ambiguous. ② Complementarity: immigrants often fill occupational niches that complement domestic workers (e.g. immigrant carers free domestic workers for higher-productivity tasks; immigrant construction workers enable faster house-building that creates other jobs). If immigrant and domestic labour are complements not substitutes, wages of domestic workers may RISE. ③ Empirical evidence (Dustmann et al., Bank of England studies): immigration to the UK has had minimal negative effect on average wages of domestic workers — wage effects concentrated only in the very lowest wage decile and are small. ④ Dynamic effects: immigration increases the tax base, reduces fiscal pressure, and may fund public services that raise domestic worker productivity. ⑤ Skills composition: high-skilled immigration (e.g. tech workers, doctors) increases overall productivity and average wages by raising the productivity of the whole economy.</p>
+          <p><strong>Who might be negatively affected:</strong> Workers directly competing in the same skill/occupation segment (especially low-skilled natives) may face wage competition. But effects are small, temporary, and the economy adjusts through capital accumulation over time.</p>
+          <p><strong>Conclusion:</strong> The statement is too absolute. In the short run, in specific labour market segments, immigration may exert modest downward wage pressure — particularly for low-skilled domestic workers in sectors with high immigrant concentration. But in aggregate, and in the long run, the demand-side effects, complementarity, and dynamic fiscal effects of immigration offset the supply-side pressure. Empirical evidence across most developed countries finds negligible or small wage effects from immigration. "Always reduces wages" is not supported by theory or evidence — context (skills level, labour market tightness, complementarity) is decisive.</p>
+        </div>
+        <div class="mark-scheme"><strong>Must include empirical evidence</strong> (Dustmann et al., Card and Krueger referenced again for comparison). The complementarity vs substitutability distinction is the key theoretical evaluation point. "Always" in the question is the evaluative trigger.</div>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <div class="q-header" onclick="toggleQ(this)">
+        <span class="q-marks">20 MARKS</span>
+        <span class="q-text">Q7. Evaluate the policies a government might use to reduce structural unemployment caused by labour immobility.</span>
+      </div>
+      <div class="q-body">
+        <div class="answer-section"><h4>Essay Plan</h4>
+          <p><strong>Retraining and education policies:</strong> Skills Bootcamps, apprenticeships, adult education funding, vocational qualifications. Address occupational immobility directly by giving workers skills for growing sectors. Limitation: effective only if workers are willing to retrain; time lag (training takes months or years); may not match skills to actual vacancies; older workers with few working years may not justify investment.</p>
+          <p><strong>Active labour market policies (ALMPs):</strong> Job-matching services (JobCentre Plus), career counselling, job-search assistance, interview preparation. Reduce information failures — workers know more about available jobs. Limitation: don't address the underlying skills/location mismatch — cannot create jobs where none exist.</p>
+          <p><strong>Regional policy:</strong> Enterprise zones, development grants, infrastructure investment (HS2, broadband rollout) in lagging regions. Attract firms to depressed areas — reducing need for workers to move. Limitation: market forces naturally favour already-prosperous regions (agglomeration economies) → government must fight against these forces; costly; results often slow.</p>
+          <p><strong>Housing policy:</strong> Social housing construction, help-to-buy schemes, reduction in stamp duty — addressing geographical immobility by making it cheaper for workers to move. Limitation: housing supply is extremely inelastic in the short run; building programmes take years; may exacerbate overheating in destination areas.</p>
+          <p><strong>Welfare reform:</strong> Designing Universal Credit to ensure work always pays; reducing benefits cliff-edges (sudden loss of benefits on taking work). Addresses disincentive effects — makes occupational transitions more financially attractive. Limitation: risk of punitive welfare cuts harming vulnerable workers who genuinely cannot retrain.</p>
+          <p><strong>Evaluation — relative effectiveness:</strong> Retraining is most effective for younger workers and those with shorter skills gaps. Regional policy is most effective in the long run but slowest to impact. ALMPs are cost-effective at the margin but cannot substitute for structural solutions. No single policy is sufficient — structural unemployment from labour immobility requires a comprehensive, long-term, multi-policy approach. Historical evidence: UK deindustrialisation in 1980s generated structural unemployment that persisted despite significant policy intervention for decades — suggesting deep labour immobility is very hard to reverse quickly.</p>
+          <p><strong>Conclusion:</strong> Government policies can reduce structural unemployment from labour immobility but cannot eliminate it quickly. The most effective combination addresses both occupational immobility (retraining, education) and geographical immobility (housing, regional policy) simultaneously. The time lag is the critical constraint — structural unemployment from major industrial decline takes a generation to resolve even with strong policy commitment.</p>
+        </div>
+        <div class="mark-scheme"><strong>Must evaluate each policy</strong> — not just describe them. The time lag and complementarity of policies are the key evaluative dimensions. UK deindustrialisation as a concrete historical case.</div>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <div class="q-header" onclick="toggleQ(this)">
+        <span class="q-marks">20 MARKS</span>
+        <span class="q-text">Q8. Evaluate the causes of wage differentials between different occupations.</span>
+      </div>
+      <div class="q-body">
+        <div class="answer-section"><h4>Essay Plan</h4>
+          <p><strong>MRP differences (demand side):</strong> Workers with higher productivity generate more revenue → higher MRP → employers pay more. Premier League footballer vs Sunday league player — same skill category, vastly different MRP due to audience size and TV revenues. Tech workers: high MRP driven by demand for software products. This is the core neoclassical explanation.</p>
+          <p><strong>Supply restrictions:</strong> Long training/qualification barriers restrict supply of doctors, lawyers, pilots → inelastic SL → high wages persist above competitive level. Trade unions restrict entry → raise wages for members. Closed professions with licensing (barristers, architects) → supply permanently restricted → wage premium.</p>
+          <p><strong>Compensating differentials:</strong> Dangerous jobs (offshore oil workers, miners), antisocial hours (night shifts, weekend work), unpleasant conditions → must offer wage premium to attract workers. These differentials are economically justified and welfare-improving (workers choose the job fully informed).</p>
+          <p><strong>Human capital differences:</strong> Education and training raise productivity → workers earn a return on their human capital investment. Graduate premium in UK: graduates earn on average 35%+ more than non-graduates over a lifetime.</p>
+          <p><strong>Evaluation — non-market explanations (discrimination and social norms):</strong> Gender pay gap: women earn less than men of equal productivity and qualification — unexplained by MRP theory → evidence of discrimination or occupational segregation. Nursing and teaching — high skill, high social value, but lower wages than comparable private sector jobs → society's undervaluation of "feminised" occupations. Monopsony power: public sector employers suppress wages below market clearing level → workers in public services underpaid relative to private sector equivalents. These factors suggest wage differentials are partly determined by market failure and social convention, not just economics.</p>
+          <p><strong>Conclusion:</strong> Wage differentials are primarily explained by differences in MRP (productivity and product value), supply restrictions (qualifications, training), and compensating differentials — all consistent with competitive market theory. However, a significant portion of real-world wage differentials reflects discrimination, monopsony, social norms, and institutional factors that cannot be explained by supply and demand alone. A complete explanation requires both economic and sociological perspectives. The persistence of the gender pay gap decades after anti-discrimination legislation demonstrates that market forces alone are insufficient to eliminate unjustified differentials.</p>
+        </div>
+        <div class="mark-scheme"><strong>The gender pay gap and nursing/teaching underpayment</strong> are the strongest evaluative examples — they show market failure in wage determination. Human capital theory (Becker) should be named for full marks.</div>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <div class="q-header" onclick="toggleQ(this)">
+        <span class="q-marks">20 MARKS</span>
+        <span class="q-text">Q9. Evaluate the view that higher income tax rates always reduce the supply of labour.</span>
+      </div>
+      <div class="q-body">
+        <div class="answer-section"><h4>Essay Plan</h4>
+          <p><strong>The case that higher taxes reduce labour supply:</strong> Higher income tax reduces net take-home pay → lower financial reward from working → substitution effect (leisure becomes relatively cheaper compared to work) → workers may work fewer hours or leave the labour market entirely → labour supply falls → SL shifts left → higher pre-tax wages needed to attract workers. Particularly relevant for high earners: at very high marginal tax rates (e.g. 60%+), each additional hour of work is very poorly rewarded → strong substitution effect → high earners may reduce hours, retire early, or emigrate (brain drain).</p>
+          <p><strong>Why higher taxes do NOT always reduce labour supply (income effect):</strong> Higher income tax reduces real income of workers. To maintain their target income or standard of living, workers may choose to work MORE hours to compensate for lost take-home pay — the income effect pushes in the opposite direction to the substitution effect. For many workers (particularly low-income workers with fixed living cost commitments — mortgage, rent, bills), the income effect dominates → labour supply RISES when taxes increase. The backward-bending labour supply curve illustrates this: at low income levels, income effect dominates; at high income levels, substitution effect dominates.</p>
+          <p><strong>Empirical evidence:</strong> Labour supply is generally found to be inelastic — workers don't dramatically change hours in response to moderate tax changes. Female labour supply is somewhat more elastic (more responsive to tax changes) than male. The Laffer Curve argument: at very high tax rates (above the revenue-maximising point), tax rises may reduce supply and actually lower tax revenue — but most developed countries operate well below this level. UK top rate reductions (from 50% to 45%, 2013) had minimal measurable effect on labour supply or tax revenue.</p>
+          <p><strong>Conclusion:</strong> Higher income taxes do not always reduce the supply of labour — the outcome depends on whether the substitution effect or income effect dominates, which varies by income level, individual preferences, and the magnitude of the tax change. For low-income workers, tax rises may increase labour supply (income effect). For very high earners, tax rises may reduce supply (substitution effect) or cause emigration. For the majority of workers, labour supply is inelastic and tax changes have limited employment effects. The statement is too absolute — context and the income level of workers are decisive.</p>
+        </div>
+        <div class="mark-scheme"><strong>The income vs substitution effect framework</strong> is the essential theoretical tool. Backward-bending labour supply curve diagram adds significant marks. Laffer Curve shows awareness of the extreme case. Name these frameworks explicitly.</div>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <div class="q-header" onclick="toggleQ(this)">
+        <span class="q-marks">20 MARKS</span>
+        <span class="q-text">Q10. Evaluate the extent to which free market forces can solve the problem of labour market failure caused by immobility.</span>
+      </div>
+      <div class="q-body">
+        <div class="answer-section"><h4>Essay Plan</h4>
+          <p><strong>How free market forces could theoretically solve immobility:</strong> Wage differentials signal where labour is scarce → workers respond by moving geographically and occupationally → wage differentials narrow → market self-corrects. Rising wages in shortage sectors attract workers to retrain → occupational immobility reduced over time. Firms with skills shortages may invest in training and pay higher wages to attract workers from other occupations — privately funded solution. Housing market: rising house prices in prosperous areas signal scarcity → developers build more houses → supply increases → affordability improves → mobility increases.</p>
+          <p><strong>Why free market forces are insufficient:</strong> ① Information failure: workers in declining regions don't know about opportunities elsewhere → market cannot self-correct. Government information provision (JobCentre Plus) is a partial correction. ② Housing market failure: planning restrictions prevent supply response to rising prices → mobility remains constrained even as wages diverge. The market for housing in high-demand areas is far from free. ③ Positive externalities from education and training: social returns to training exceed private returns → private market underinvests in retraining (especially for displaced workers with uncertain returns) → government subsidy needed. ④ Hysteresis: long periods of unemployment cause skill deterioration → workers become harder to employ even when jobs emerge — market forces cannot reverse this. ⑤ Speed of adjustment: even if market forces eventually work, the social costs of structural unemployment during the adjustment period (mental health, poverty, community decline) are severe. Market forces may take decades to equilibrate — during which human costs accumulate. ⑥ Agglomeration effects actively work against geographical rebalancing — market forces naturally concentrate activity in already-prosperous regions.</p>
+          <p><strong>Conclusion:</strong> Free market forces provide only a partial solution to labour market immobility. Wage signals and profit motives can incentivise some adjustment at the margin, but systematic market failures (information asymmetries, housing supply rigidities, underinvestment in training, hysteresis) prevent the market from self-correcting labour immobility efficiently or quickly. Government intervention — through regional policy, education and training subsidies, housing reform, and active labour market policies — is necessary to supplement market forces. The most realistic solution combines market incentives with targeted government intervention rather than relying on either mechanism alone.</p>
+        </div>
+        <div class="mark-scheme"><strong>Must evaluate both market and government mechanisms</strong> — not just argue government intervention is always needed. Acknowledge the market's partial role. Hysteresis is a sophisticated concept that lifts answers to Band 4.</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ESSAY FRAMEWORK -->
+<div class="section-block">
+  <div class="section-header" onclick="toggleSection(this)">
+    <span class="section-num">★</span>
+    <span class="section-title">20-Mark Essay Framework</span>
+    <span class="toggle-icon">▼</span>
+  </div>
+  <div class="section-body">
+    <div class="obj-grid">
+      <div class="obj-card"><h4>① Define Key Terms</h4><p>All technical concepts (MRP, ELD, monopsony, structural unemployment). Signal your analytical framework — supply/demand, short/long run, competitive vs non-competitive market.</p></div>
+      <div class="obj-card"><h4>② Argue FOR</h4><p>2 paragraphs. Use MRP theory, supply/demand diagrams, elasticity framework. One concrete example per argument.</p></div>
+      <div class="obj-card"><h4>③ Argue AGAINST</h4><p>2 paragraphs. Market failures (monopsony, discrimination, immobility). Empirical evidence where possible (Card & Krueger, Dustmann).</p></div>
+      <div class="obj-card"><h4>④ Evaluate Throughout</h4><p>"In competitive markets...", "However, in monopsony...", "Empirically...", "The income effect contradicts this because..."</p></div>
+      <div class="obj-card"><h4>⑤ Qualified Conclusion</h4><p>State the CONDITIONS under which each argument holds. Income level, market structure, time period, type of immobility. Never just "it depends" — specify what it depends on.</p></div>
+    </div>
+    <div class="exam-tip">Key economists to name: Marshall (rules of derived demand), Becker (human capital theory), Card & Krueger (1994, minimum wage/monopsony evidence), Dustmann et al. (immigration and wages). Diagrams that MUST be mastered: labour market equilibrium (DL/SL), backward-bending labour supply curve, trade union wage setting (closed shop/wage floor), monopsony labour market (MCL, ACL, MRP curves with minimum wage effect).</div>
+  </div>
+</div>
+
+</main>
+<a class="back-top" href="#" title="Back to top">↑</a>
+</div>
+
+<script>
+function checkPw(){
+  const v=document.getElementById('pwInput').value.trim();
+  const e=document.getElementById('pwError');
+  if(v==='1122'){
+    document.getElementById('gate').style.display='none';
+    document.getElementById('content').style.display='block';
+  } else {
+    e.style.display='block';
+    document.getElementById('pwInput').value='';
+    document.getElementById('pwInput').focus();
+    setTimeout(()=>{e.style.display='none';},3000);
+  }
+}
+document.getElementById('pwInput').addEventListener('keydown',function(e){if(e.key==='Enter')checkPw();});
+function toggleSection(h){
+  const b=h.nextElementSibling;
+  const i=h.querySelector('.toggle-icon');
+  const open=b.style.display!=='none'&&b.style.display!=='';
+  b.style.display=open?'none':'block';
+  i.style.transform=open?'rotate(0deg)':'rotate(180deg)';
+}
+function toggleQ(h){h.nextElementSibling.classList.toggle('open');}
+document.querySelectorAll('.section-body').forEach(b=>b.style.display='block');
+document.querySelectorAll('.toggle-icon').forEach(i=>i.style.transform='rotate(180deg)');
+</script>
+</body>
+</html>
